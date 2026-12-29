@@ -18,13 +18,13 @@
   const easeOut = t => 1 - Math.pow(1 - t, 3);
 
   const PRODUCTS = {
-    fistik:  { name: 'Fıstık',  price: 2450, img: 'assets/products/fistik.webp' },
-    yelpaze: { name: 'Yelpaze', price: 2650, img: 'assets/products/yelpaze.webp' },
-    gece:    { name: 'Gece',    price: 2350, img: 'assets/products/gece.webp' },
-    adacayi: { name: 'Adaçayı', price: 2850, img: 'assets/products/adacayi.webp' },
-    kilim:   { name: 'Kilim',   price: 2950, img: 'assets/products/kilim.webp' },
-    zeytin:  { name: 'Zeytin',  price: 1450, img: 'assets/products/zeytin.webp' },
-    tarcin:  { name: 'Tarçın',  price: 1450, img: 'assets/products/tarcin.webp' },
+    fistik:  { name: 'Fıstık', img: 'assets/products/fistik.webp' },
+    yelpaze: { name: 'Yelpaze', img: 'assets/products/yelpaze.webp' },
+    gece:    { name: 'Gece', img: 'assets/products/gece.webp' },
+    adacayi: { name: 'Adaçayı', img: 'assets/products/adacayi.webp' },
+    kilim:   { name: 'Kilim', img: 'assets/products/kilim.webp' },
+    zeytin:  { name: 'Zeytin', img: 'assets/products/zeytin.webp' },
+    tarcin:  { name: 'Tarçın', img: 'assets/products/tarcin.webp' },
   };
 
   /* ---------- Smooth scroll ---------- */
@@ -405,11 +405,9 @@
     const list = $('[data-cart-items]');
     const empty = $('[data-cart-empty]');
     const foot = $('.cart__foot');
-    const totalEl = $('[data-cart-total]');
     const countEl = $('[data-cart-count]');
     const toggle = $('.cart-toggle');
     const note = $('.cart__note');
-    const fmt = n => '₺' + new Intl.NumberFormat('tr-TR').format(n);
 
     let items = [];
     try { items = JSON.parse(localStorage.getItem(KEY) || '[]').filter(i => PRODUCTS[i.id] && i.qty > 0); } catch (_) { items = []; }
@@ -427,7 +425,6 @@
           <img src="${p.img}" alt="" width="76" height="95">
           <div>
             <p class="cart-item__name">${p.name}</p>
-            <p class="cart-item__price">${fmt(p.price)}</p>
             <div class="qty">
               <button type="button" data-qty="-1" aria-label="${p.name} adedini azalt">−</button>
               <output aria-live="polite">${i.qty}</output>
@@ -437,7 +434,6 @@
           <button class="cart-item__remove" type="button" data-remove>Kaldır</button>
         </li>`;
       }).join('');
-      totalEl.textContent = fmt(items.reduce((s, i) => s + i.qty * PRODUCTS[i.id].price, 0));
     }
 
     let lastFocus = null;
